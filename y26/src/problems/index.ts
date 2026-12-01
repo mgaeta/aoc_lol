@@ -1,0 +1,12 @@
+export { main as main01 } from "./01";
+export { main as main02 } from "./02";
+export { main as main03 } from "./03";
+export { main as main04 } from "./04";
+export { main as main05 } from "./05";
+export { main as main06 } from "./06";
+export { main as main07 } from "./07";
+export { main as main08 } from "./08";
+export { main as main09 } from "./09";
+export { main as main10 } from "./10";
+export { main as main11 } from "./11";
+export { main as main12 } from "./12";
