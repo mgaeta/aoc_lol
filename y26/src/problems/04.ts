@@ -10,9 +10,6 @@ export const main = async (input: string[], options?: {
 };
 
 const sequenceMatches = (candidate: string, actual: string, options?: {debug?: boolean}): boolean => {
-    // if (options?.debug) {
-    //     console.log("sequenceMatches", { candidate, actual });
-    // }
     // candidate can be longer than actual
     for (let i = 0; i < actual.length; i++) {
         if (
@@ -47,20 +44,17 @@ const handleCode = (
             if (nextCandidate === undefined) {
                 break;
             }
-            const firstWildcard  = nextCandidate.indexOf(WILDCARD)
-            if (firstWildcard == -1) {
-                const found = testSegment(nextCandidate, input, options)
-                if (found) {
-                    return nextCandidate
-                }
-                continue
-            }
+            const found = testSegment(nextCandidate, input, options)
             // Before we try every color for the first wildcard, make sure the
             // sequence is sane.
-            const found = testSegment(nextCandidate, input, options)
             if (!found) {
                 continue
             }
+            const firstWildcard  = nextCandidate.indexOf(WILDCARD)
+            if (firstWildcard == -1) {
+                return nextCandidate
+            }
+
             for (const color of ROYGBV) {
                 const constructed = nextCandidate.substring(0, firstWildcard) +
                     color +
